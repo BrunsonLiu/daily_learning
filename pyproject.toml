@@ -1,0 +1,31 @@
+[project]
+name = "coding-learn"
+version = "0.1.0"
+description = "学习项目：SQL / 深度学习 / 强化学习 / LLM Multi-Agent / 运筹学"
+requires-python = ">=3.10"
+dependencies = [
+    "pulp>=2.7",
+    "ortools>=9.8",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dl = ["torch>=2.2", "torchvision>=0.17"]
+rl = ["gymnasium>=0.29", "stable-baselines3>=2.2"]
+llm = ["langchain>=0.1", "openai>=1.12"]
+sql = ["sqlalchemy>=2.0", "ipython>=8.20"]
+dev = ["ruff>=0.3", "mypy>=1.8", "pytest>=8.0"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
